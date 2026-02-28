@@ -135,7 +135,7 @@ class DataGenerator:
                 'event_id': f'E{event_id:06d}',
                 'date': event_date.date(),
                 'event_type': 'outage',
-                'intensity': self.engine.rng.uniform(0.3, 1.0),
+                'intensity': float(self.engine.rng.uniform(0.3, 1.0)),
                 'affected_segment': None,
             })
             event_id += 1
@@ -148,8 +148,8 @@ class DataGenerator:
                 'event_id': f'E{event_id:06d}',
                 'date': event_date.date(),
                 'event_type': 'promo',
-                'intensity': self.engine.rng.uniform(0.5, 1.0),
-                'affected_segment': segment,
+                'intensity': float(self.engine.rng.uniform(0.5, 1.0)),
+                'affected_segment': str(segment),
             })
             event_id += 1
         
@@ -247,9 +247,9 @@ class DataGenerator:
                     'payment_id': f'P{payment_id:010d}',
                     'user_id': user_id,
                     'ts': payment_time,
-                    'amount': price,
-                    'method': self.engine.rng.choice(payment_methods),
-                    'success': success,
+                    'amount': float(price),
+                    'method': str(self.engine.rng.choice(payment_methods)),
+                    'success': bool(success),
                 })
                 payment_id += 1
                 
@@ -334,8 +334,8 @@ class DataGenerator:
                     'log_id': f'L{log_id:012d}',
                     'user_id': user_id,
                     'ts': log_time,
-                    'sessions': sessions,
-                    'minutes': minutes,
+                    'sessions': int(sessions),
+                    'minutes': float(minutes),
                     'feature_a': feature_a,
                     'feature_b': feature_b,
                     'feature_c': feature_c,

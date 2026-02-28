@@ -4,7 +4,7 @@
 spark:
   app_name: "MD-Lakehouse"
   master: "local[*]"
-  memory: "2g"
+  memory: "4g"
   
 data:
   base_path: "data"
@@ -62,5 +62,5 @@ simulation:
 
 # CI mode (small data for testing)
 ci_mode: false
-ci_population: 2000
+ci_population: 60000
 ci_months: 2
